@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.cli-tools-small = {pkgs, ...}: {
+  flake.modules.homeManager.cli-tools = {pkgs, ...}: {
     home.packages = with pkgs; [
       bat
       btop
