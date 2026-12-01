@@ -5,6 +5,7 @@
       macmon
       mpv
       signal-desktop
+      inori
     ];
   };
 }

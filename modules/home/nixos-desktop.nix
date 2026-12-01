@@ -19,6 +19,16 @@
         programs.fuzzel = {
           enable = true;
         };
+        services = {
+          mpd = {
+            enable = true;
+            musicDirectory = "/home/${config.vars.username}/Music";
+          };
+          mpdris2-rs = {
+            enable = true;
+            notifications.enable = true;
+          };
+        };
         wayland.windowManager.sway = {
           enable = true;
 

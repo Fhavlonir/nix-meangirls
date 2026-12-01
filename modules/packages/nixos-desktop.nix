@@ -6,6 +6,8 @@
       bottles
       openmw
       openttd
+      picard
+      inori
     ];
   };
 }

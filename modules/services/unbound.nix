@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.unbound = _: {
+  flake.modules.nixos.unbound = {
     services.resolved.enable = false;
     services.unbound = {
       enable = true;

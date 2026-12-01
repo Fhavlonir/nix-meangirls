@@ -24,7 +24,9 @@
           tools
           stylix
         ];
-        services.yubikey-agent.enable = true;
+        services = {
+          yubikey-agent.enable = true;
+        };
         home.homeDirectory = "/Users/${config.vars.username}";
       };
     };

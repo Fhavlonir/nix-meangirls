@@ -16,6 +16,10 @@
   ];
 
   reginaInline = {
+    lib,
+    pkgs,
+    ...
+  }: {
     networking.hostName = "regina";
     networking.computerName = "regina";
     nix.enable = false;
@@ -38,25 +42,34 @@
       };
     };
 
+    launchd.user.agents.mpd-now-playable = {
+      command = "${lib.getExe' pkgs.uv "uvx"} --python ${lib.getExe pkgs.python313} mpd-now-playable@1.6.2";
+      serviceConfig = {
+        RunAtLoad = true;
+        KeepAlive = true;
+        StandardOutPath = "/tmp/mpd-now-playable.log";
+        StandardErrorPath = "/tmp/mpd-now-playable.log";
+      };
+    };
     homebrew = {
       enable = true;
       taps = [
         "Sikarugir-App/sikarugir"
       ];
       brews = [
-        "f3"
+        "mpd"
       ];
       casks = [
+        "Sikarugir-App/sikarugir/sikarugir"
         "firefox"
-        "helium-browser"
-        "yubico-authenticator"
         "gimp"
+        "helium-browser"
         "inkscape"
         "openmw"
         "openttd"
         "steam"
         "windows-app"
-        "Sikarugir-App/sikarugir/sikarugir"
+        "yubico-authenticator"
       ];
     };
     system.stateVersion = 6;

@@ -25,7 +25,7 @@
       };
       nodeNixpkgs =
         lib.mapAttrs (
-          _: system:
+          system:
             import inputs.nixpkgs {
               inherit system;
             }
