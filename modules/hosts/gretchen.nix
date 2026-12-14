@@ -56,7 +56,7 @@
 
   gretchenModules = gretchenAspects ++ [gretchenInline];
 in {
-  colmenaNodeSystems.gretchen = targetSystem;
+  colmenaNodeSystems.gretchen = inputs.nixpkgs.legacyPackages."${targetSystem}";
   flake.nixosConfigurations.gretchen = inputs.nixpkgs.lib.nixosSystem {
     system = targetSystem;
     modules = gretchenModules;

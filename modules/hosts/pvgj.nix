@@ -93,7 +93,8 @@
 
   pvgjModules = pvgjAspects ++ [pvgjInline];
 in {
-  colmenaNodeSystems.pvgj = targetSystem;
+  #colmenaNodeSystems.pvgj = targetSystem;
+  colmenaNodeSystems.pvgj = inputs.nixpkgs.legacyPackages."${targetSystem}";
   flake.nixosConfigurations.pvgj = inputs.nixpkgs.lib.nixosSystem {
     system = targetSystem;
     modules = pvgjModules;

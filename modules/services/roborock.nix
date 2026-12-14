@@ -5,16 +5,47 @@
     pkgs,
     ...
   }: let
+    customPython-roborock = python.buildPythonPackage rec {
+      pname = "python-roborock";
+      version = "v7.15.1";
+      src = pkgs.fetchFromGitHub {
+        owner = "Python-roborock";
+        repo = "python-roborock";
+        tag = version;
+        sha256 = "QMmlmSaNd757C+NhnFhPJdnXNaC4gfNxDGvYM/fOq3M=";
+      };
+      pyproject = true;
+      nativeBuildInputs = with python; [
+        hatchling
+        pythonRelaxDepsHook
+      ];
+
+      pythonRelaxDeps = [
+        "cryptography"
+        "gmpy2"
+      ];
+      dependencies = with python; [
+        aiohttp
+        pycryptodome
+        pycryptodomex
+        paho-mqtt
+        construct
+        protobuf
+        vacuum-map-parser-roborock
+        pyrate-limiter
+        aiomqtt
+      ];
+    };
     python = pkgs.python313Packages;
     roborock-local-server = python.buildPythonPackage rec {
       pname = "roborock-local-server";
-      version = "1.2.1";
+      version = "1.3.0";
 
       src = pkgs.fetchFromGitHub {
         owner = "python-roborock";
         repo = "local_roborock_server";
         rev = "v${version}";
-        sha256 = "hscJr2Z217dTKaeR2PihZucqwV1lKO6q2KMYgZuap2w=";
+        sha256 = "3wfEEjR2LGkAPGvGsxqckG8xlXmtl1MBe2W6WD01m9U=";
       };
 
       pyproject = true;
@@ -37,8 +68,9 @@
         gmpy2
         python-multipart
         pycryptodome
-        python-roborock
+        customPython-roborock
         uvicorn
+        pillow
       ];
       meta = {
         description = "Private local Roborock server stack";
